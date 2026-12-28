@@ -14,6 +14,8 @@ pip install -r requirements.txt
 python main.py
 ```
 
+Setelah terpasang, aplikasi desktop bisa dibuka dengan double click `jarvis.bat`.
+
 Tidak perlu mengunduh model Vosk. Model multilingual Whisper `small` diunduh otomatis saat pertama kali digunakan (internet diperlukan, ukuran beberapa ratus MB), lalu tersimpan di folder project `models/whisper-cache/` (diabaikan oleh Git). Pemakaian berikutnya dapat offline jika model sudah tersedia.
 
 Tekan **MULAI DENGARKAN (6 DETIK)** lalu ucapkan "Siapa gua?", "Halo Jarvis", atau "Siapa kamu?". Jarvis menampilkan transkrip dan membalas melalui Windows TTS.
@@ -28,7 +30,7 @@ Audio diproses lokal. Jangan commit rekaman, cache model, atau rahasia pribadi.
 2. Pastikan `ffmpeg -version` berjalan di Git Bash. Jika belum, instal FFmpeg dan tambahkan folder `bin` ke PATH Windows.
 3. Di folder `jarvis-mvp`, jalankan `python -m pip install -r requirements.txt`.
 4. Salin `.env.example` menjadi `.env` (`cp .env.example .env`) dan isi `TELEGRAM_BOT_TOKEN`. Jangan commit `.env`.
-5. Jalankan `./.venv/Scripts/python.exe -m jarvis.telegram_bot`.
+5. Double click `telegram.bat` (atau jalankan `./.venv/Scripts/python.exe -m jarvis.telegram_bot`). Tunggu pesan "terhubung sebagai @..." dan biarkan jendelanya terbuka.
 6. Chat bot dari akun Telegram sendiri, kirim `/id`, lalu isi angka ID tersebut ke `TELEGRAM_ALLOWED_USER_ID` dalam `.env`. Restart bot.
 7. Kirim `/start`, `/chat` (balasan teks), atau `/voice` (balasan voice note). Kirim teks atau voice note berisi "Siapa gua?" untuk menguji.
 
