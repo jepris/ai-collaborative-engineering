@@ -7,7 +7,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from telegram import Update
-from telegram.error import NetworkError, RetryAfter
+from telegram.error import InvalidToken, NetworkError, RetryAfter
 from telegram.ext import (
     Application, ApplicationBuilder, CommandHandler, ContextTypes, MessageHandler, filters,
 )
@@ -22,9 +22,8 @@ ALLOWED_USER_ID = os.getenv("TELEGRAM_ALLOWED_USER_ID", "").strip()
 MODES = {}
 logger = logging.getLogger(__name__)
 
-# shortcut: fixed 30 s timeout and 2 startup retries, raise only if the network stays this slow.
+# shortcut: fixed 30 s timeout, raise only if the network stays this slow.
 NETWORK_TIMEOUT = 30
-BOOTSTRAP_RETRIES = 2
 
 
 def authorized(update: Update) -> bool:
@@ -140,8 +139,13 @@ def main():
     app.add_handler(CommandHandler("chat", set_mode))
     app.add_handler(CommandHandler("voice", set_mode))
     app.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND | filters.VOICE, handle_message))
+    print("Menghubungkan ke Telegram...")
     try:
-        app.run_polling(drop_pending_updates=True, bootstrap_retries=BOOTSTRAP_RETRIES)
+        # No startup retries: the library waits out a 429 silently, which looks like a hang.
+        app.run_polling(drop_pending_updates=True, bootstrap_retries=0)
+    except InvalidToken:
+        # The exception text contains the token, so it must not reach the terminal.
+        raise SystemExit("Token ditolak Telegram. Periksa TELEGRAM_BOT_TOKEN di .env, atau buat token baru di @BotFather.") from None
     except RetryAfter as exc:
         raise SystemExit(f"Telegram membatasi request (429). Tunggu {exc.retry_after} detik, lalu jalankan ulang satu kali.") from None
     except NetworkError:

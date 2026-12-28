@@ -188,3 +188,16 @@
 3. `./.venv/Scripts/python.exe -m unittest tests.test_logsafe -v`.
 4. Tes `getMe` sekali: `read -rs T; curl -s -m 30 "https://api.telegram.org/bot${T//[[:space:]]/}/getMe"`. Jika 429, tunggu `retry_after`; jangan di-loop.
 5. Jalankan `./.venv/Scripts/python.exe -m jarvis.telegram_bot`; harus tampil "terhubung sebagai @...". Uji teks, `/voice`, voice note, dan akun lain. Catat hasil sebagai Catatan 12.
+
+
+### [Claude] — Catatan 12: Perbaikan bot Telegram dan pencocokan perintah
+
+**Tanggal:** 2026-12-28  
+**Status:** IMPLEMENTED — teruji dengan server Telegram tiruan; belum diuji di Windows atau dengan token asli.
+
+- Branch `claude/telegram-voice-fix`, sudah memuat `claude/telegram-gateway-fix` (Catatan 11).
+- `telegram_bot.py`: token yang ditolak (401) tidak lagi tercetak di traceback; `bootstrap_retries` 2 → 0 karena library menunggu 429 tanpa pesan sehingga bot tampak macet; ada pesan "Menghubungkan ke Telegram...".
+- `commands.py`: menerima variasi ejaan ("Hallo Jarfis", "Siapa gwa") dan urutan terbalik ("Kamu siapa?").
+- `telegram.bat` ditambahkan untuk menjalankan bot dengan double click.
+- Uji: 6 tes unit lulus. Server tiruan: sambungan normal, jawaban lambat 8 detik, 429, dan 401 sesuai harapan; token tidak muncul di output.
+- PENDING: jaringan Master ke Telegram, voice note, FFmpeg, Windows TTS. Penyebab 429 dari jaringan Master belum diketahui.
