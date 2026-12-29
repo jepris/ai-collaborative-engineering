@@ -201,3 +201,16 @@
 - `telegram.bat` ditambahkan untuk menjalankan bot dengan double click.
 - Uji: 6 tes unit lulus. Server tiruan: sambungan normal, jawaban lambat 8 detik, 429, dan 401 sesuai harapan; token tidak muncul di output.
 - PENDING: jaringan Master ke Telegram, voice note, FFmpeg, Windows TTS. Penyebab 429 dari jaringan Master belum diketahui.
+
+
+### [Claude] — Catatan 13: Integrasi Gemini (branch uji)
+
+**Tanggal:** 2026-12-29  
+**Status:** IMPLEMENTED — teruji dengan server tiruan; belum diuji dengan API key asli atau di Windows.
+
+- Branch `testing-tambahan-api-gemini`, dibuat dari `claude/telegram-voice-fix` (Catatan 12).
+- `jarvis/gemini.py` baru, model `gemini-3.8-flash`, tanpa dependency baru. Dipakai bot Telegram dan desktop lewat `handle_command`.
+- Perintah tetap dijawab lokal; teks lain dikirim ke Gemini hanya jika `GEMINI_API_KEY` terisi. Rekaman suara tidak dikirim.
+- Batas pemakaian, key ditolak, dan jaringan putus dijawab dengan pesan. Jawaban lebih dari 4096 karakter dipecah di Telegram.
+- Uji: 10 tes unit lulus; bot dengan server Telegram dan Gemini tiruan meneruskan pertanyaan dan membalas; key dan token tidak muncul di output.
+- Belum ada: ingatan percakapan. PENDING: key asli, Windows, voice note.

@@ -5,10 +5,12 @@ from PySide6.QtWidgets import (
 )
 
 from jarvis.commands import handle_command
+from jarvis.gemini import api_key
 from jarvis.tts import speak
 from jarvis.voice import transcribe_once
 
 MODEL_NAME = "small"
+READY = "SYSTEM READY  •  " + ("GEMINI AKTIF" if api_key() else "OFFLINE MODE")
 
 
 class VoiceWorker(QObject):
@@ -35,7 +37,7 @@ class VoiceWorker(QObject):
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("JARVIS — Offline MVP")
+        self.setWindowTitle("JARVIS — Desktop MVP")
         self.resize(760, 520)
         self.setMinimumSize(520, 420)
         self.thread = None
@@ -52,7 +54,7 @@ class MainWindow(QMainWindow):
         title.setAlignment(Qt.AlignCenter)
         layout.addWidget(title)
 
-        self.status = QLabel("SYSTEM READY  •  OFFLINE MODE")
+        self.status = QLabel(READY)
         self.status.setObjectName("status")
         self.status.setAlignment(Qt.AlignCenter)
         layout.addWidget(self.status)
@@ -174,7 +176,7 @@ class MainWindow(QMainWindow):
         self.voice_indicator.setText("MICROPHONE  •  STANDBY")
         self.voice_indicator.setStyleSheet("")
         if self.status.text() != "AUDIO ERROR":
-            self.status.setText("SYSTEM READY  •  OFFLINE MODE")
+            self.status.setText(READY)
         self.thread = None
         self.worker = None
 

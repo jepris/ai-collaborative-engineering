@@ -1,9 +1,11 @@
 """Run from test-sementara/jarvis-mvp: python -m unittest tests.test_commands -v"""
 import unittest
+from unittest.mock import patch
 
 from jarvis.commands import handle_command
 
 
+@patch.dict("os.environ", {"GEMINI_API_KEY": ""})  # keep these tests off the network
 class HandleCommandTest(unittest.TestCase):
     def check(self, expected, *phrases):
         for phrase in phrases:

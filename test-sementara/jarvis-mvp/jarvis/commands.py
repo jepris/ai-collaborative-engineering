@@ -1,6 +1,8 @@
 import re
 from difflib import SequenceMatcher
 
+from jarvis.gemini import api_key, ask_gemini
+
 ME = {"gua", "gue", "gwa", "guwa", "gw", "saya", "aku"}
 GREETINGS = {"halo", "hallo", "helo", "hello", "hai", "hei"}
 
@@ -22,4 +24,6 @@ def handle_command(text: str) -> str:
         return "Halo Master, saya siap membantu."
     if asked & {"kamu", "jarvis"}:
         return "Saya Jarvis, asisten pribadi Anda."
+    if words and api_key():
+        return ask_gemini(text)
     return "Maaf Master, perintah belum dikenali."

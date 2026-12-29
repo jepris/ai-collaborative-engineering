@@ -71,7 +71,8 @@ async def set_mode(update: Update, context: ContextTypes.DEFAULT_TYPE):
 
 async def reply_with_mode(update: Update, response: str):
     if MODES.get(update.effective_user.id, "chat") != "voice":
-        await update.effective_message.reply_text(response)
+        for start in range(0, len(response), 4096):  # Telegram message limit
+            await update.effective_message.reply_text(response[start:start + 4096])
         return
     with tempfile.TemporaryDirectory(prefix="jarvis-tg-") as tmp:
         wav_path = Path(tmp) / "reply.wav"
@@ -102,7 +103,8 @@ async def handle_message(update: Update, context: ContextTypes.DEFAULT_TYPE):
                 return
         else:
             transcript = message.text or ""
-        response = handle_command(transcript)
+        # Gemini can take seconds; a thread keeps the bot responsive.
+        response = await asyncio.to_thread(handle_command, transcript)
         await reply_with_mode(update, response)
     except Exception:
         logger.exception("Telegram message processing failed")

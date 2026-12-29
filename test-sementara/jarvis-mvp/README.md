@@ -1,6 +1,6 @@
 # Jarvis Desktop MVP v0.1 — Whisper Local
 
-Aplikasi Windows untuk mengenali perintah Bahasa Indonesia dan membalas dengan suara. Tanpa AI API.
+Aplikasi Windows untuk mengenali perintah Bahasa Indonesia dan membalas dengan suara. AI API (Gemini) opsional.
 
 ## Instalasi (PowerShell)
 
@@ -22,7 +22,15 @@ Tekan **MULAI DENGARKAN (6 DETIK)** lalu ucapkan "Siapa gua?", "Halo Jarvis", at
 
 **Catatan:** Model `small` pada CPU bisa lambat. Untuk tes lebih ringan, ganti `MODEL_NAME = "small"` menjadi `MODEL_NAME = "base"` di `jarvis/app.py`. Akurasi bisa berkurang. Microphone perlu diizinkan di Windows Settings > Privacy & security > Microphone. Suara TTS Bahasa Indonesia bergantung voice Windows yang terpasang. UI menampilkan indikator volume microphone, deteksi suara berbasis ambang volume, dan hitung mundur 6 detik. Indikator ini bukan VAD atau waveform penuh; wake word belum tersedia.
 
-Audio diproses lokal. Jangan commit rekaman, cache model, atau rahasia pribadi.
+Audio diproses lokal. Jika Gemini aktif, teks hasil transkripsi dikirim ke Google. Jangan commit rekaman, cache model, atau rahasia pribadi.
+
+## Gemini (opsional)
+
+1. Buat API key di https://aistudio.google.com/apikey.
+2. Isi `GEMINI_API_KEY` di `.env` (salin dari `.env.example` jika belum ada). Jangan commit `.env`.
+3. Jalankan ulang `jarvis.bat` atau `telegram.bat`.
+
+Perintah tetap ("Siapa gua?", "Halo Jarvis", "Siapa kamu?") dijawab lokal. Teks lain dikirim ke Gemini; rekaman suara tidak ikut dikirim. Pada paket gratis, Google dapat memakai teks tersebut untuk mengembangkan produknya, jadi jangan sebutkan data rahasia. Tiap pertanyaan berdiri sendiri, Jarvis belum mengingat percakapan sebelumnya. Nama model ada di `MODEL` dalam `jarvis/gemini.py`.
 
 ## Telegram bot v0.2 (opsional, desktop tidak berubah)
 
