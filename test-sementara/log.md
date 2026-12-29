@@ -214,3 +214,14 @@
 - Batas pemakaian, key ditolak, dan jaringan putus dijawab dengan pesan. Jawaban lebih dari 4096 karakter dipecah di Telegram.
 - Uji: 10 tes unit lulus; bot dengan server Telegram dan Gemini tiruan meneruskan pertanyaan dan membalas; key dan token tidak muncul di output.
 - Belum ada: ingatan percakapan. PENDING: key asli, Windows, voice note.
+
+
+### [Claude] — Catatan 14: Versi server Linux
+
+**Tanggal:** 2026-12-29  
+**Status:** IMPLEMENTED — teruji di Linux dengan server Telegram tiruan; belum dipasang di VPS atau diuji dengan token asli.
+
+- Folder baru `test-sementara/code-darby-server/` di branch `testing-tambahan-api-gemini`: bot Telegram tanpa kode Windows, layanan systemd, dan README panduan pemasangan.
+- Beda dari versi laptop: tanpa modul mikrofon; suara balasan memakai espeak-ng; jam untuk Gemini memakai WIB; token kosong atau ditolak keluar dengan kode 78 supaya systemd tidak mencoba ulang.
+- Uji: 10 tes unit lulus dari instalasi baru; balasan teks dan voice OGG/Opus terkirim; ID lain ditolak; 429 dan 401 sesuai harapan; token tidak muncul di output.
+- PENDING: transkripsi voice note dengan model Whisper asli, API key Gemini asli, pemasangan di VPS.

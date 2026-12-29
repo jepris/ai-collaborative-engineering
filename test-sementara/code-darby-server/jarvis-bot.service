@@ -1,0 +1,20 @@
+[Unit]
+Description=Jarvis Telegram bot
+Wants=network-online.target
+After=network-online.target
+# Keep retrying after long network outages.
+StartLimitIntervalSec=0
+
+[Service]
+User=jarvis
+WorkingDirectory=/opt/jarvis/repo/test-sementara/code-darby-server
+ExecStart=/opt/jarvis/repo/test-sementara/code-darby-server/.venv/bin/python -u bot.py
+Restart=always
+RestartSec=60
+# 78 = token missing or rejected, see bot.py.
+RestartPreventExitStatus=78
+NoNewPrivileges=true
+PrivateTmp=true
+
+[Install]
+WantedBy=multi-user.target
