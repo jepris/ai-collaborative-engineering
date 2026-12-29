@@ -6,7 +6,7 @@ Folder ini berdiri sendiri. Versi laptop (Windows, mikrofon, jendela aplikasi) a
 
 ## Yang dibutuhkan
 
-- VPS Ubuntu 24.04 dengan akses `sudo`. RAM 1 GB untuk teks saja, 2 GB untuk mencoba voice note, 4 GB supaya lega (perkiraan, belum diukur di VPS).
+- VPS Ubuntu 24.04 dengan akses `sudo`. RAM 1 GB untuk teks saja, 2 GB untuk voice note (saat diuji, bot dengan Whisper memakai sekitar 850 MB).
 - Token bot dari @BotFather.
 - API key Gemini dari https://aistudio.google.com/apikey (opsional).
 - Domain **tidak** diperlukan. Bot mengambil pesan sendiri dari Telegram, jadi tidak ada port yang perlu dibuka.

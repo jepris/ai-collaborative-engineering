@@ -2,14 +2,16 @@
 import subprocess
 from pathlib import Path
 
+import numpy as np
+
 MODEL_CACHE = Path(__file__).resolve().parent / "models"
 _model = None
 
 
-def _run(command: list, text: str = "") -> None:
+def _run(command: list, text: str = "") -> bytes:
     try:
-        subprocess.run([str(part) for part in command], input=text.encode(), check=True,
-                       capture_output=True, timeout=90)
+        return subprocess.run([str(part) for part in command], input=text.encode(), check=True,
+                              capture_output=True, timeout=90).stdout
     except FileNotFoundError as exc:
         raise RuntimeError(f"{command[0]} belum terpasang. Jalankan: sudo apt install ffmpeg espeak-ng") from exc
     except subprocess.CalledProcessError as exc:
@@ -22,7 +24,11 @@ def transcribe_voice(source: Path) -> str:
         # Loaded on the first voice note, so a text-only bot fits on a 1 GB server.
         from faster_whisper import WhisperModel
         _model = WhisperModel("small", device="cpu", compute_type="int8", download_root=str(MODEL_CACHE))
-    segments, _ = _model.transcribe(str(source), language="id", beam_size=3, vad_filter=True)
+    # Decoded by ffmpeg: faster-whisper's own decoder breaks with newer PyAV releases.
+    pcm = _run(["ffmpeg", "-nostdin", "-hide_banner", "-loglevel", "error", "-i", source,
+                "-ac", "1", "-ar", "16000", "-f", "s16le", "-"])
+    samples = np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768.0
+    segments, _ = _model.transcribe(samples, language="id", beam_size=3, vad_filter=True)
     return " ".join(segment.text.strip() for segment in segments).strip()
 
 
