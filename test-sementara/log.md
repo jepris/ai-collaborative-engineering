@@ -227,3 +227,14 @@
 - Voice note diuji dengan model Whisper `small` asli dan suara buatan espeak-ng: jalur berfungsi, RAM puncak sekitar 850 MB, 2-6 detik per pesan di 4 CPU. Transkrip suara robot itu masih banyak salah; suara manusia belum diuji.
 - Decoder bawaan faster-whisper 1.2.1 gagal dengan PyAV 19, jadi audio dibaca lewat ffmpeg.
 - PENDING: voice note dengan suara asli, API key Gemini asli, pemasangan di VPS.
+
+
+### [Claude] — Catatan 15: Uji panduan pemasangan server
+
+**Tanggal:** 2026-12-31  
+**Status:** VERIFIED di Ubuntu 24.04 (container), kecuali layanan systemd berjalan.
+
+- Langkah 1-5 di `bot-jarvis-telegram/README.md` dijalankan dari awal dengan pengguna `jarvis` dan Python 3.12: instalasi berhasil, 10 tes unit lulus, balasan suara terbentuk.
+- Bot tersambung ke Telegram asli dengan token palsu: ditolak dengan pesan yang benar, keluar kode 78, token tidak muncul di output.
+- File layanan lolos `systemd-analyze verify`. Menyala otomatis setelah restart belum diuji, karena container tidak memakai systemd.
+- PENDING (butuh pemilik): token Telegram asli, API key Gemini asli, tes di Windows, sewa VPS.
