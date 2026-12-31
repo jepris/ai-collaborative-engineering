@@ -34,7 +34,7 @@ Masuk ke server lewat SSH, lalu jalankan berurutan.
    ```
 
    ```bash
-   cd /opt/jarvis/repo/test-sementara/code-darby-server
+   cd /opt/jarvis/repo/test-sementara/bot-jarvis-telegram
    ```
 
 4. Pasang library Python:

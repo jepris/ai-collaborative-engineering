@@ -221,7 +221,7 @@
 **Tanggal:** 2026-12-29  
 **Status:** IMPLEMENTED — teruji di Linux dengan server Telegram tiruan; belum dipasang di VPS atau diuji dengan token asli.
 
-- Folder baru `test-sementara/code-darby-server/` di branch `testing-tambahan-api-gemini`: bot Telegram tanpa kode Windows, layanan systemd, dan README panduan pemasangan.
+- Folder baru `test-sementara/bot-jarvis-telegram/` di branch `testing-tambahan-api-gemini`: bot Telegram tanpa kode Windows, layanan systemd, dan README panduan pemasangan.
 - Beda dari versi laptop: tanpa modul mikrofon; suara balasan memakai espeak-ng; jam untuk Gemini memakai WIB; token kosong atau ditolak keluar dengan kode 78 supaya systemd tidak mencoba ulang.
 - Uji: 10 tes unit lulus dari instalasi baru; balasan teks dan voice OGG/Opus terkirim; ID lain ditolak; 429 dan 401 sesuai harapan; token tidak muncul di output.
 - Voice note diuji dengan model Whisper `small` asli dan suara buatan espeak-ng: jalur berfungsi, RAM puncak sekitar 850 MB, 2-6 detik per pesan di 4 CPU. Transkrip suara robot itu masih banyak salah; suara manusia belum diuji.

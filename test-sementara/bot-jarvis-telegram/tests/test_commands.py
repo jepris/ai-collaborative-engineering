@@ -1,4 +1,4 @@
-"""Run from test-sementara/code-darby-server: python -m unittest tests.test_commands -v"""
+"""Run from test-sementara/bot-jarvis-telegram: python -m unittest tests.test_commands -v"""
 import unittest
 from unittest.mock import patch
 

@@ -1,4 +1,4 @@
-"""Run from test-sementara/code-darby-server: python -m unittest tests.test_gemini -v"""
+"""Run from test-sementara/bot-jarvis-telegram: python -m unittest tests.test_gemini -v"""
 import io
 import json
 import unittest

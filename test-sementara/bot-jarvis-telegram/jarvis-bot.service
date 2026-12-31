@@ -7,8 +7,8 @@ StartLimitIntervalSec=0
 
 [Service]
 User=jarvis
-WorkingDirectory=/opt/jarvis/repo/test-sementara/code-darby-server
-ExecStart=/opt/jarvis/repo/test-sementara/code-darby-server/.venv/bin/python -u bot.py
+WorkingDirectory=/opt/jarvis/repo/test-sementara/bot-jarvis-telegram
+ExecStart=/opt/jarvis/repo/test-sementara/bot-jarvis-telegram/.venv/bin/python -u bot.py
 Restart=always
 RestartSec=60
 # 78 = token missing or rejected, see bot.py.
